@@ -6,11 +6,26 @@
     "scope": "Site web",
     "title": "Refonte du site officiel",
     "changes": [
-      { "type": "Ajout", "text": "Nouvelle page d'accueil avec le statut du site et l'accès direct au jeu et au Discord." },
-      { "type": "Ajout", "text": "Dossiers des départements jouables, avec niveaux d'accréditation." },
-      { "type": "Ajout", "text": "Section Archives : lore du Site-96 et journal des mises à jour." },
-      { "type": "Modification", "text": "Règlement réorganisé en articles numérotés." },
-      { "type": "Modification", "text": "Nouvelle identité visuelle et meilleur affichage sur mobile." }
+      {
+        "type": "Ajout",
+        "text": "Nouvelle page d'accueil avec le statut du site et l'accès direct au jeu Roblox et au Discord."
+      },
+      {
+        "type": "Ajout",
+        "text": "Dossiers des départements jouables, avec niveaux d'accréditation."
+      },
+      {
+        "type": "Ajout",
+        "text": "Section Archives : lore du Site-96 et journal des mises à jour."
+      },
+      {
+        "type": "Modification",
+        "text": "Règlement réorganisé en articles numérotés."
+      },
+      {
+        "type": "Modification",
+        "text": "Nouvelle identité visuelle et meilleur affichage sur mobile."
+      }
     ]
   },
   {
@@ -20,7 +35,10 @@
     "scope": "Site web",
     "title": "Ouverture du site officiel",
     "changes": [
-      { "type": "Ajout", "text": "Mise en ligne du site d'Area-96 : accueil, règles, informations et communauté." }
+      {
+        "type": "Ajout",
+        "text": "Mise en ligne du site d'Area-96 : accueil, règles, informations et communauté."
+      }
     ]
   }
 ]

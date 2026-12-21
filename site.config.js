@@ -25,7 +25,7 @@ export default {
     // Lien du jeu Roblox (ex. https://www.roblox.com/games/1234567890/Area-96).
     // Laissez vide ('') tant que le jeu n'est pas public : le bouton
     // affichera « Bientôt disponible » au lieu d'un lien cassé.
-    roblox: '',
+    roblox: 'https://www.roblox.com/fr/games/104175698279121/Area-96-SCP-Roleplay',
     // Invitation Discord permanente.
     discord: 'https://discord.gg/ahd8JJVqsF',
     // Groupe Roblox (facultatif, laissez vide pour masquer le lien).
