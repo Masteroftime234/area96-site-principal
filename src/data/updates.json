@@ -12,11 +12,15 @@
       },
       {
         "type": "Ajout",
-        "text": "Dossiers des départements jouables, avec niveaux d'accréditation."
+        "text": "Présentation des départements jouables : missions, grades et accès."
       },
       {
         "type": "Ajout",
         "text": "Section Archives : lore du Site-96 et journal des mises à jour."
+      },
+      {
+        "type": "Ajout",
+        "text": "Lien vers le portail Archives (connexion Discord) depuis la page Archives."
       },
       {
         "type": "Modification",
