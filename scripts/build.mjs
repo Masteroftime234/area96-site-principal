@@ -129,7 +129,7 @@ const archivesAttrs = archivesUrl
   : '';
 const newTabHint = archivesExternal ? '<span class="sr"> (nouvel onglet)</span>' : '';
 
-function btnArchives(extra = '', label = 'Accéder aux Archives') {
+function btnArchives(extra = '', label = 'Accéder au portail Archives') {
   return archivesUrl
     ? `<a class="btn btn-archives ${extra}" ${archivesAttrs}>${icon.lock}<span>${label}</span>${newTabHint}</a>`
     : `<span class="btn btn-archives is-disabled ${extra}" aria-disabled="true" title="Le portail Archives sera ouvert prochainement">${icon.lock}<span>Portail bientôt disponible</span></span>`;

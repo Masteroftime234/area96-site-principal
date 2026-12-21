@@ -25,8 +25,20 @@
         <div>
           <p class="eyebrow">Archives classifiées</p>
           <h2 id="portail-title" class="h2">Portail des Archives</h2>
-          <p>Cette page ne présente que des extraits déclassifiés. L'intégralité des dossiers classés du Site-96 (rapports, logs, fiches d'entités, dossiers du personnel, événements et leur historique) est conservée sur le portail Archives dédié.</p>
-          <p>Connectez-vous avec votre compte Discord : votre niveau d'accréditation, de 0 à 5, est calculé à partir de votre rôle le plus élevé sur le serveur Discord d'Area-96 et mis à jour à chaque connexion. Vous consultez les dossiers de votre niveau et des niveaux inférieurs. Sans rôle sur le serveur, seuls les documents publics sont accessibles.</p>
+          <p>Cette page ne présente que des extraits déclassifiés. Les dossiers classés du Site-96 sont conservés sur le portail Archives dédié, accessible par connexion Discord.</p>
+          <h3 class="label">Procédure d'authentification</h3>
+          <ul class="ticks">
+            <li>Connexion Discord minimale : le portail demande uniquement votre profil et votre rôle sur le serveur Area-96. Ni e-mail, ni liste de vos autres serveurs.</li>
+            <li>Niveau d'accréditation attribué automatiquement, de 0 à 5, selon votre rôle sur le serveur. Hors du serveur ou sans rôle attribué : niveau 0 · Public.</li>
+            <li>Rôles revérifiés automatiquement toutes les 60 secondes, ou immédiatement avec le bouton « Actualiser mes accès ».</li>
+          </ul>
+          <h3 class="label">Outils du terminal</h3>
+          <ul class="ticks">
+            <li>Dossiers classés en 6 catégories, filtrées selon votre rôle Discord principal.</li>
+            <li>Recherche limitée aux dossiers auxquels vous avez accès.</li>
+            <li>Historique des créations, suppressions et restaurations.</li>
+            <li>Pour le personnel autorisé : création de documents avec images sécurisées, et corbeille avec restauration sous 30 jours.</li>
+          </ul>
           <div class="actions">
             {{# btnArchives }}
             {{# btnDiscord }}

@@ -135,7 +135,9 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
 .doc-portal .doc-bar{background:repeating-linear-gradient(-45deg,rgba(242,169,59,.1) 0 10px,transparent 10px 20px),#14171c}
 .doc-portal .doc-bar-r{color:var(--amber)}
 .doc-portal p{color:#cfd2d6}
-.portal-side .label:not(:first-child){margin-top:1.6rem}
+.portal-side .label:not(:first-child),.doc-portal .ticks + .label,.doc-portal p + .label{margin-top:1.6rem}
+.doc-portal .ticks + .actions{margin-top:1.8rem}
+.doc-portal .ticks li{color:#cfd2d6}
 .levels{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
 .lvl{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-left:3px solid var(--c);border-radius:2px;background:color-mix(in srgb,var(--c) 7%,transparent);font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em}
 .lvl-n{color:var(--c);min-width:1.4rem}
