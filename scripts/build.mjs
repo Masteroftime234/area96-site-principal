@@ -113,14 +113,6 @@ function btnDiscord(extra = '') {
 
 /* ---------- Portail Archives ---------- */
 const archives = config.archives ?? {};
-if (!Array.isArray(archives.levels) || archives.levels.length !== 6) {
-  throw new Error('site.config.js : archives.levels doit contenir 6 niveaux (0 à 5).');
-}
-for (const d of departments) {
-  if (!Number.isInteger(d.clearance) || !archives.levels[d.clearance]) {
-    throw new Error(`departments.json : niveau d'accréditation invalide pour « ${d.id} » (0 à 5 attendu).`);
-  }
-}
 const archivesUrl = String(archives.url ?? '').trim();
 // URL absolue (autre domaine / sous-domaine) → nouvel onglet ; chemin → même onglet.
 const archivesExternal = /^(https?:)?\/\//i.test(archivesUrl);
@@ -129,18 +121,12 @@ const archivesAttrs = archivesUrl
   : '';
 const newTabHint = archivesExternal ? '<span class="sr"> (nouvel onglet)</span>' : '';
 
-function btnArchives(extra = '', label = 'Accéder au portail Archives') {
+function btnArchives(extra = '', label = 'Accéder aux Archives') {
   return archivesUrl
     ? `<a class="btn btn-archives ${extra}" ${archivesAttrs}>${icon.lock}<span>${label}</span>${newTabHint}</a>`
     : `<span class="btn btn-archives is-disabled ${extra}" aria-disabled="true" title="Le portail Archives sera ouvert prochainement">${icon.lock}<span>Portail bientôt disponible</span></span>`;
 }
 
-const levelsBlock = `<ol class="levels" start="0" aria-label="Niveaux d'accréditation">${archives.levels
-  .map((l, n) => `<li class="lvl clr-${n}"><span class="lvl-n">${n}</span><span class="lvl-l">${esc(l)}</span></li>`)
-  .join('')}</ol>`;
-const categoriesBlock = `<ul class="cats" aria-label="Catégories de dossiers">${(archives.categories ?? [])
-  .map((c) => `<li>${esc(c)}</li>`)
-  .join('')}</ul>`;
 
 const STATUS_LABEL = { ok: 'NOMINAL', warn: 'VIGILANCE', alert: 'BRÈCHE' };
 const status = config.status;
@@ -152,17 +138,12 @@ const statusBlock = `<div class="status status-${esc(status.level)}" role="statu
   <span class="status-code" aria-hidden="true">[${STATUS_LABEL[status.level] ?? '—'}]</span>
 </div>`;
 
-// Badge d'accréditation : « NIV. 2 · CONFIDENTIEL » (libellés de site.config.js).
-const clearance = (n) =>
-  `<span class="clr clr-${n}" title="Niveau d'accréditation ${n} : ${esc(archives.levels[n])}">NIV.&nbsp;${n}<span class="clr-l"> · ${esc(archives.levels[n])}</span></span>`;
-
 const departmentsBlock = departments
   .map(
     (d, i) => `<details class="dossier reveal" id="${esc(d.id)}"${i === 0 ? ' open' : ''}>
   <summary>
     <span class="dossier-code">${esc(d.code)}</span>
     <span class="dossier-name">${esc(d.name)}</span>
-    ${clearance(d.clearance)}
     <span class="dossier-toggle" aria-hidden="true"></span>
   </summary>
   <div class="dossier-body">
@@ -180,7 +161,7 @@ const departmentsBlock = departments
 const departmentsTeaser = departments
   .map(
     (d) => `<a class="card card-link reveal" href="informations.html#${esc(d.id)}">
-  <span class="card-top"><span class="mono muted">${esc(d.code)}</span>${clearance(d.clearance)}</span>
+  <span class="card-top"><span class="mono muted">${esc(d.code)}</span></span>
   <h3>${esc(d.name)}</h3><p>${esc(d.short)}</p>
   <span class="card-more">Ouvrir le dossier ${icon.arrow}</span>
 </a>`,
@@ -253,11 +234,7 @@ for (const file of pages) {
       btnDiscord: btnDiscord(),
       btnDiscordSm: btnDiscord('btn-sm'),
       btnArchives: btnArchives(),
-      btnArchivesSm: btnArchives('btn-sm', 'Portail Archives'),
       archivesLink: archivesUrl ? `<a ${archivesAttrs}>Portail Archives${newTabHint}</a>` : '',
-      archivesLevels: levelsBlock,
-      archivesCategories: categoriesBlock,
-      clr: archives.levels.map((_, n) => clearance(n)),
       status: statusBlock,
       departments: departmentsBlock,
       departmentsTeaser,

@@ -12,7 +12,7 @@
       },
       {
         "type": "Ajout",
-        "text": "Dossiers des départements jouables, avec niveaux d'accréditation."
+        "text": "Présentation des départements jouables : missions, grades et accès."
       },
       {
         "type": "Ajout",
@@ -20,7 +20,7 @@
       },
       {
         "type": "Ajout",
-        "text": "Accès au portail Archives (dossiers classés de niveau 0 à 5, connexion Discord) depuis le menu, l'accueil et la page Archives."
+        "text": "Lien vers le portail Archives (connexion Discord) depuis la page Archives."
       },
       {
         "type": "Modification",

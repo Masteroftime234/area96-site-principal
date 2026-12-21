@@ -116,35 +116,12 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
 .more .ico-s{transition:transform .2s var(--ease)}
 .more:hover .ico-s{transform:translateX(4px)}
 
-/* ---------- Badges d'accréditation ---------- */
-.clr{
-  --c:var(--muted);
-  display:inline-flex;align-items:center;gap:.35rem;flex:none;
-  padding:.22rem .5rem;border:1px solid var(--c);border-radius:2px;
-  color:var(--c);font:600 .68rem/1 var(--mono);letter-spacing:.12em;white-space:nowrap;
-  background:color-mix(in srgb,var(--c) 10%,transparent);
-}
-.clr::before{content:"";width:.4rem;height:.4rem;background:var(--c)}
-.clr-0{--c:#8b9198}.clr-1{--c:var(--green)}.clr-2{--c:#4fb3ff}.clr-3{--c:var(--amber)}.clr-4{--c:#ff6b3d}.clr-5{--c:var(--red-2)}
-.clr-l{text-transform:uppercase}
 
 /* ---------- Portail Archives ---------- */
 .btn-archives{--bc:var(--amber);background:rgba(242,169,59,.08);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 55%,transparent)}
 .btn-archives:hover{background:var(--amber);color:#0b0c0e;border-color:var(--amber)}
 .ico-lock{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.doc-portal .doc-bar{background:repeating-linear-gradient(-45deg,rgba(242,169,59,.1) 0 10px,transparent 10px 20px),#14171c}
-.doc-portal .doc-bar-r{color:var(--amber)}
-.doc-portal p{color:#cfd2d6}
-.portal-side .label:not(:first-child),.doc-portal .ticks + .label,.doc-portal p + .label{margin-top:1.6rem}
-.doc-portal .ticks + .actions{margin-top:1.8rem}
-.doc-portal .ticks li{color:#cfd2d6}
-.levels{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
-.lvl{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-left:3px solid var(--c);border-radius:2px;background:color-mix(in srgb,var(--c) 7%,transparent);font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em}
-.lvl-n{color:var(--c);min-width:1.4rem}
-.lvl-n::before{content:"NIV. ";font-size:.62rem;color:var(--dim)}
-.cats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
-.cats li{padding:.4rem .7rem;border:1px solid var(--line-2);border-radius:2px;font:500 .74rem/1 var(--mono);color:var(--muted)}
-.muted a,.section-head p a{color:var(--amber)}
+
 
 /* ---------- Statut ---------- */
 .status{
@@ -225,6 +202,7 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
 .section-head-row{max-width:none;display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
 .page-head{padding:clamp(3rem,8vw,5.5rem) 0 clamp(1.5rem,3vw,2.5rem);border-bottom:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(16,19,23,.6))}
 .page-head .lead{margin-bottom:0}
+.page-head .actions{margin-top:1.6rem}
 .grid{display:grid;gap:1.1rem}
 .grid-2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
 .grid-3{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
@@ -374,7 +352,6 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
   .nav a[aria-current="page"]::after,.nav a:not(.btn):hover::after{transform:translateY(-50%) scaleY(1)}
   .nav a[aria-current="page"]{padding-left:.9rem}
   .nav .btn{margin:1rem 0 0}
-  .nav .btn + .btn{margin-top:.6rem}
   .no-js .nav{position:static;visibility:visible;opacity:1;transform:none;flex-direction:row;flex-wrap:wrap;background:none;border:0;padding:0}
 }
 @media (max-width:960px){
@@ -399,10 +376,9 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
   .actions{flex-direction:column;align-items:stretch;width:100%}
   .actions .btn{width:100%}
   .hero-ticker span:nth-child(n+3):not(:last-child){display:none}
-  .dossier summary{display:grid;grid-template-columns:1fr auto;grid-template-areas:"code toggle" "name toggle" "clr toggle";gap:.45rem .8rem;padding:1rem}
+  .dossier summary{display:grid;grid-template-columns:1fr auto;grid-template-areas:"code toggle" "name toggle";gap:.45rem .8rem;padding:1rem}
   .dossier-code{min-width:0;grid-area:code}
   .dossier-name{font-size:1.35rem;grid-area:name}
-  .dossier summary .clr{grid-area:clr;justify-self:start}
   .dossier-toggle{grid-area:toggle;align-self:center}
   .dossier-cols{grid-template-columns:1fr}
   .rule{grid-template-columns:1fr;gap:.2rem}

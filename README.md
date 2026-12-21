@@ -8,8 +8,8 @@ généré par un petit script Node **sans aucune dépendance**.
 | Je veux changer…                                  | Fichier                        |
 |---------------------------------------------------|--------------------------------|
 | Lien du jeu Roblox, lien Discord, statut du site  | `site.config.js`               |
-| URL du portail Archives, niveaux et catégories   | `site.config.js` (`archives`)  |
-| Départements (textes, grades, niveaux)            | `src/data/departments.json`    |
+| URL du portail Archives                          | `site.config.js` (`archives`)  |
+| Départements (textes, grades)                     | `src/data/departments.json`    |
 | Patch notes / mises à jour                        | `src/data/updates.json`        |
 | Texte d'une page (règlement, lore…)               | `src/pages/*.html`             |
 | En-tête, pied de page, balises SEO                | `src/partials/*.html`          |
@@ -39,14 +39,12 @@ Vercel est détectée automatiquement. Après passage sur un domaine personnalis
 
 ### Portail Archives
 Le portail Archives (dépôt `archive-site-area-96`) est une application séparée. Son adresse est
-définie une seule fois dans `site.config.js` → `archives.url` et sert au bouton du menu, à
-l'accueil, à la page Archives et au pied de page :
+définie une seule fois dans `site.config.js` → `archives.url` et sert au bouton « Accéder aux Archives »
+de la page Archives et au lien du pied de page :
 - URL complète (`https://archives.area96.fr`) : ouverture dans un nouvel onglet
   (`target="_blank" rel="noopener noreferrer"`) ;
 - chemin (`/archives/`) : même onglet, si le portail est servi sous le même domaine ;
 - vide (`''`) : bouton « Portail bientôt disponible ».
-
-Les niveaux (`Public` à `Top secret`) et les catégories doivent rester identiques à ceux du portail.
 
 ### IONOS (futur)
 - **Domaine IONOS pointé vers Vercel** : ajoutez le domaine dans Vercel (*Settings → Domains*),

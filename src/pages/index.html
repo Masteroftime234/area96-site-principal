@@ -26,7 +26,6 @@
     <div class="doc reveal">
       <div class="doc-bar">
         <span>DOSSIER // SITE-96</span>
-        {{# clr.1 }}
         <span class="doc-bar-r">USAGE INTERNE</span>
       </div>
       <div class="doc-body split">
@@ -53,7 +52,7 @@
     <header class="section-head">
       <p class="eyebrow">Affectations disponibles</p>
       <h2 id="dep-title" class="h2">Choisis ton département</h2>
-      <p class="muted">Chaque rôle dispose de son niveau d'accréditation (de 0 · Public à 5 · Top secret), de ses missions et de sa hiérarchie.</p>
+      <p class="muted">Chaque rôle a ses missions et sa hiérarchie.</p>
     </header>
     <div class="grid grid-3">
       {{# departmentsTeaser }}
@@ -68,7 +67,7 @@
         <p class="eyebrow">Journal des opérations</p>
         <h2 id="log-title" class="h2">Dernières mises à jour</h2>
       </div>
-      <a class="more" href="archives.html#journal">Journal complet {{# icon.arrow }}</a>
+      <a class="more" href="archives.html#journal">Tout le journal {{# icon.arrow }}</a>
     </header>
     <div class="grid grid-2">
       {{# updatesLatest }}
@@ -76,28 +75,6 @@
   </div>
 </section>
 
-<section class="section section-alt" aria-labelledby="arch-title">
-  <div class="wrap">
-    <div class="doc doc-portal reveal">
-      <div class="doc-bar">
-        <span>TERMINAL 96-ARCH</span>
-        <span class="doc-bar-r">ACCÈS SUR ACCRÉDITATION</span>
-      </div>
-      <div class="doc-body split">
-        <div>
-          <p class="eyebrow">Archives classifiées</p>
-          <h2 id="arch-title" class="h2">Les dossiers du Site-96</h2>
-          <p>Rapports, logs, entités, groupes d'intérêt, événements : les dossiers classés sont consultables sur le portail Archives. Connectez-vous avec Discord, votre rôle sur le serveur détermine votre niveau d'accès.</p>
-          <div class="actions">
-            {{# btnArchives }}
-            <a class="btn btn-ghost" href="archives.html#portail">En savoir plus</a>
-          </div>
-        </div>
-        {{# archivesLevels }}
-      </div>
-    </div>
-  </div>
-</section>
 
 <section class="section">
   <div class="wrap">
