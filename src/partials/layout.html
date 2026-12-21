@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+{{> head }}
+</head>
+<body class="{{ page.bodyClass }}">
+<a class="skip" href="#contenu">Aller au contenu</a>
+{{> header }}
+<main id="contenu">
+{{# content }}
+</main>
+{{> footer }}
+<script src="assets/js/site.js?v={{ assetV.js }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+[
+  {
+    "id": "classe-d",
+    "code": "PER-D",
+    "name": "Personnel de Classe-D",
+    "clearance": 0,
+    "short": "Main-d'œuvre jetable du site. Tests, corvées… et parfois une occasion de s'évader.",
+    "description": "Recrutés parmi les détenus, les Classe-D sont affectés aux tests sur les anomalies et aux tâches que personne d'autre n'accepte. Leur survie dépend de leur discipline… ou de leur ingéniosité lors d'une brèche.",
+    "missions": ["Participer aux tests encadrés par les scientifiques", "Effectuer les corvées du secteur de détention", "Respecter les ordres de la Sécurité"],
+    "ranks": ["Classe-D", "Classe-D de confiance"],
+    "access": "Rôle ouvert à tous dès l'arrivée en jeu."
+  },
+  {
+    "id": "securite",
+    "code": "DEP-SEC",
+    "name": "Département de la Sécurité",
+    "clearance": 2,
+    "short": "Garde les couloirs, escorte les Classe-D et répond en premier aux incidents.",
+    "description": "La Sécurité maintient l'ordre sur l'ensemble du Site-96 : contrôles d'accès, escortes, surveillance du secteur de détention et première intervention en cas d'incident ou de brèche de confinement.",
+    "missions": ["Escorter les Classe-D vers les zones de test", "Contrôler les accès et les accréditations", "Sécuriser les zones lors d'un incident"],
+    "ranks": ["Recrue", "Agent", "Sergent", "Lieutenant", "Capitaine"],
+    "access": "Candidature sur le Discord, puis formation encadrée."
+  },
+  {
+    "id": "scientifique",
+    "code": "DEP-SCI",
+    "name": "Département Scientifique",
+    "clearance": 2,
+    "short": "Étudie les anomalies, conçoit les protocoles de test et rédige les rapports.",
+    "description": "Les chercheurs du Site-96 étudient les SCP sous confinement, conçoivent les protocoles de test et documentent chaque résultat. Leur travail fait avancer les procédures de confinement de la Fondation.",
+    "missions": ["Mener des tests sur les objets SCP autorisés", "Rédiger les rapports d'expérience", "Proposer des améliorations de confinement"],
+    "ranks": ["Assistant", "Chercheur", "Chercheur senior", "Superviseur"],
+    "access": "Candidature sur le Discord, puis période d'essai."
+  },
+  {
+    "id": "medical",
+    "code": "DEP-MED",
+    "name": "Département Médical",
+    "clearance": 2,
+    "short": "Soigne le personnel, gère les quarantaines et assiste les tests à risque.",
+    "description": "Le corps médical prend en charge les blessés, surveille l'état du personnel exposé aux anomalies et applique les protocoles de quarantaine. Sans lui, une brèche fait toujours plus de victimes.",
+    "missions": ["Soigner le personnel blessé", "Assurer le suivi des sujets exposés", "Appliquer les protocoles de quarantaine"],
+    "ranks": ["Infirmier", "Médecin", "Chef de service"],
+    "access": "Candidature sur le Discord."
+  },
+  {
+    "id": "mtf",
+    "code": "MTF-E11",
+    "name": "Forces d'Intervention Mobiles",
+    "clearance": 3,
+    "short": "Unité d'élite déployée lors des brèches de confinement et des menaces majeures.",
+    "description": "Les Forces d'Intervention Mobiles (MTF) interviennent lorsque la situation dépasse la Sécurité : recontainment des SCP, neutralisation des groupes hostiles et protection du personnel clé.",
+    "missions": ["Recontenir les anomalies en brèche", "Neutraliser les menaces armées", "Protéger le personnel et les installations critiques"],
+    "ranks": ["Opérateur", "Spécialiste", "Chef d'équipe", "Commandant"],
+    "access": "Sur sélection parmi les joueurs expérimentés."
+  },
+  {
+    "id": "administration",
+    "code": "ADM-O5",
+    "name": "Administration du Site",
+    "clearance": 4,
+    "short": "Dirige le Site-96, coordonne les départements et tranche les décisions critiques.",
+    "description": "La direction du Site-96 donne les ordres, valide les tests sensibles et coordonne les départements lors des crises. Ses décisions engagent la survie de tout le site.",
+    "missions": ["Coordonner les départements", "Autoriser les tests et procédures sensibles", "Gérer les situations de crise"],
+    "ranks": ["Responsable de département", "Directeur adjoint", "Directeur du site"],
+    "access": "Sur nomination par la direction du serveur."
+  }
+]
