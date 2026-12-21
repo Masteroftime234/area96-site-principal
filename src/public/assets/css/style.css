@@ -126,6 +126,23 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
 }
 .clr::before{content:"";width:.4rem;height:.4rem;background:var(--c)}
 .clr-0{--c:#8b9198}.clr-1{--c:var(--green)}.clr-2{--c:#4fb3ff}.clr-3{--c:var(--amber)}.clr-4{--c:#ff6b3d}.clr-5{--c:var(--red-2)}
+.clr-l{text-transform:uppercase}
+
+/* ---------- Portail Archives ---------- */
+.btn-archives{--bc:var(--amber);background:rgba(242,169,59,.08);color:var(--amber);border-color:color-mix(in srgb,var(--amber) 55%,transparent)}
+.btn-archives:hover{background:var(--amber);color:#0b0c0e;border-color:var(--amber)}
+.ico-lock{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.doc-portal .doc-bar{background:repeating-linear-gradient(-45deg,rgba(242,169,59,.1) 0 10px,transparent 10px 20px),#14171c}
+.doc-portal .doc-bar-r{color:var(--amber)}
+.doc-portal p{color:#cfd2d6}
+.portal-side .label:not(:first-child){margin-top:1.6rem}
+.levels{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.lvl{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem;border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-left:3px solid var(--c);border-radius:2px;background:color-mix(in srgb,var(--c) 7%,transparent);font:600 .78rem/1.2 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+.lvl-n{color:var(--c);min-width:1.4rem}
+.lvl-n::before{content:"NIV. ";font-size:.62rem;color:var(--dim)}
+.cats{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+.cats li{padding:.4rem .7rem;border:1px solid var(--line-2);border-radius:2px;font:500 .74rem/1 var(--mono);color:var(--muted)}
+.muted a,.section-head p a{color:var(--amber)}
 
 /* ---------- Statut ---------- */
 .status{
@@ -149,7 +166,7 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
 .topbar-in{max-width:var(--wrap);margin:0 auto;padding:.7rem var(--pad);display:flex;align-items:center;gap:1.5rem}
 .logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;margin-right:auto}
 .logo-mark{width:1.9rem;height:1.9rem;color:var(--text)}
-.logo-txt{font:400 1.75rem/1 var(--display);letter-spacing:.06em}
+.logo-txt{font:400 1.75rem/1 var(--display);letter-spacing:.06em;white-space:nowrap}
 .logo-sub{font:600 .62rem/1 var(--mono);color:var(--dim);letter-spacing:.16em;padding-left:.6rem;border-left:1px solid var(--line-2)}
 .nav{display:flex;align-items:center;gap:.3rem}
 .nav a:not(.btn){position:relative;padding:.5rem .8rem;color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;transition:color .2s}
@@ -157,7 +174,8 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
 .nav a:not(.btn):hover{color:var(--text)}
 .nav a[aria-current="page"]{color:#fff}
 .nav a[aria-current="page"]::after,.nav a:not(.btn):hover::after{transform:scaleX(1)}
-.nav .btn{margin-left:.8rem}
+.nav .btn{margin-left:.8rem;white-space:nowrap}
+.nav a{white-space:nowrap}
 .menu-btn{display:none;width:2.75rem;height:2.75rem;border:1px solid var(--line-2);border-radius:var(--radius);background:transparent;color:var(--text);cursor:pointer;align-items:center;justify-content:center}
 .menu-bars,.menu-bars::before,.menu-bars::after{display:block;width:1.15rem;height:2px;background:currentColor;transition:transform .25s var(--ease),opacity .2s}
 .menu-bars{position:relative}
@@ -341,7 +359,7 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
 @media (max-width:1100px){
   .hero-content{left:8%;width:48%}
 }
-@media (max-width:960px){
+@media (max-width:1180px){
   .menu-btn{display:inline-flex}
   .nav{
     position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;
@@ -354,7 +372,10 @@ h3{font-size:1.08rem;font-weight:600;line-height:1.3;margin:0 0 .4em}
   .nav a[aria-current="page"]::after,.nav a:not(.btn):hover::after{transform:translateY(-50%) scaleY(1)}
   .nav a[aria-current="page"]{padding-left:.9rem}
   .nav .btn{margin:1rem 0 0}
+  .nav .btn + .btn{margin-top:.6rem}
   .no-js .nav{position:static;visibility:visible;opacity:1;transform:none;flex-direction:row;flex-wrap:wrap;background:none;border:0;padding:0}
+}
+@media (max-width:960px){
 
   /* Hero : l'image passe au-dessus, le contenu en dessous */
   .hero{min-height:0;overflow:visible;background:var(--bg)}

@@ -1,26 +1,55 @@
 <!--meta {
-  "title": "Archives : lore et mises à jour",
+  "title": "Archives : portail, lore et mises à jour",
   "nav": "archives",
-  "description": "Archives d'Area-96 : l'histoire du Site-96 et le journal des mises à jour du jeu et du site."
+  "description": "Archives d'Area-96 : accès au portail des dossiers classés (connexion Discord), histoire du Site-96 et journal des mises à jour du jeu et du site."
 }-->
 <div class="page-head">
   <div class="wrap">
     <p class="eyebrow">Archives de la Fondation // Site-96</p>
     <h1 class="h1">Archives</h1>
-    <p class="lead">Dossiers déclassifiés sur l'histoire du Site-96 et journal des opérations du serveur.</p>
+    <p class="lead">Extraits déclassifiés sur l'histoire du Site-96 et journal des opérations du serveur. Les dossiers classés complets sont conservés sur le portail Archives.</p>
     <nav class="pills" aria-label="Sections des archives">
-      <a href="#lore">Lore du Site-96</a><a href="#journal">Journal des mises à jour</a>
+      <a href="#portail">Portail Archives</a><a href="#lore">Lore du Site-96</a><a href="#journal">Journal des mises à jour</a>
     </nav>
   </div>
 </div>
+
+<section id="portail" class="section section-tight" aria-labelledby="portail-title">
+  <div class="wrap">
+    <article class="doc doc-portal reveal">
+      <div class="doc-bar">
+        <span>TERMINAL 96-ARCH // ACCÈS SÉCURISÉ</span>
+        <span class="doc-bar-r">AUTHENTIFICATION DISCORD REQUISE</span>
+      </div>
+      <div class="doc-body split">
+        <div>
+          <p class="eyebrow">Archives classifiées</p>
+          <h2 id="portail-title" class="h2">Portail des Archives</h2>
+          <p>Cette page ne présente que des extraits déclassifiés. L'intégralité des dossiers classés du Site-96 (rapports, logs, fiches d'entités, dossiers du personnel, événements et leur historique) est conservée sur le portail Archives dédié.</p>
+          <p>Connectez-vous avec votre compte Discord : votre niveau d'accréditation, de 0 à 5, est calculé à partir de votre rôle le plus élevé sur le serveur Discord d'Area-96 et mis à jour à chaque connexion. Vous consultez les dossiers de votre niveau et des niveaux inférieurs. Sans rôle sur le serveur, seuls les documents publics sont accessibles.</p>
+          <div class="actions">
+            {{# btnArchives }}
+            {{# btnDiscord }}
+          </div>
+        </div>
+        <div class="portal-side">
+          <h3 class="label">Niveaux d'accréditation</h3>
+          {{# archivesLevels }}
+          <h3 class="label">Catégories de dossiers</h3>
+          {{# archivesCategories }}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
 
 <section id="lore" class="section section-tight" aria-labelledby="lore-title">
   <div class="wrap">
     <article class="doc reveal">
       <div class="doc-bar">
         <span>DOCUMENT 96-HIST-001</span>
-        <span class="clr clr-2">NIV.&nbsp;2</span>
-        <span class="doc-bar-r">DÉCLASSIFIÉ PARTIELLEMENT</span>
+        {{# clr.2 }}
+        <span class="doc-bar-r">EXTRAIT DÉCLASSIFIÉ</span>
       </div>
       <div class="doc-body prose">
         <h2 id="lore-title" class="h2">Historique du Site-96</h2>

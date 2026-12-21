@@ -19,6 +19,10 @@
         "text": "Section Archives : lore du Site-96 et journal des mises à jour."
       },
       {
+        "type": "Ajout",
+        "text": "Accès au portail Archives (dossiers classés de niveau 0 à 5, connexion Discord) depuis le menu, l'accueil et la page Archives."
+      },
+      {
         "type": "Modification",
         "text": "Règlement réorganisé en articles numérotés."
       },

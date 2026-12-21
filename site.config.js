@@ -32,6 +32,26 @@ export default {
     robloxGroup: '',
   },
 
+  // Portail Archives : application séparée (Next.js, connexion Discord
+  // obligatoire) qui contient les dossiers classés du Site-96.
+  archives: {
+    // Adresse du portail. C'est la SEULE valeur à changer lors de la
+    // migration de domaine (Vercel → IONOS), par exemple :
+    //   'https://archives.area96.fr'  → sous-domaine / autre domaine :
+    //                                    ouvert dans un nouvel onglet
+    //                                    (target="_blank" rel="noopener noreferrer")
+    //   '/archives/'                  → chemin sur le même domaine :
+    //                                    ouvert dans le même onglet
+    //   ''                            → bouton « Portail bientôt disponible »
+    url: 'https://archive-area-96.vercel.app',
+
+    // Niveaux de confidentialité et catégories de documents. Ils doivent
+    // rester identiques à ceux du portail Archives (src/lib/permissions.ts
+    // et src/lib/categories.ts dans le dépôt archive-site-area-96).
+    levels: ['Public', 'Interne', 'Confidentiel', 'Secret', 'Très secret', 'Top secret'],
+    categories: ['Département', 'Personnel', 'Entité', "Groupe d'intérêt", 'Événement', 'Hors catégorie'],
+  },
+
   // Bandeau de statut affiché dans le Hero et le pied de page.
   // level : 'ok' (vert), 'warn' (ambre) ou 'alert' (rouge).
   status: {

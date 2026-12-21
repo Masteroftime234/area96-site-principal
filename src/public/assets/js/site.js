@@ -11,7 +11,7 @@
     btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
     document.addEventListener('keydown', (e) => e.key === 'Escape' && set(false));
     nav.addEventListener('click', (e) => e.target.closest('a') && set(false));
-    matchMedia('(min-width: 961px)').addEventListener('change', (m) => m.matches && set(false));
+    matchMedia('(min-width: 1181px)').addEventListener('change', (m) => m.matches && set(false));
   }
 
   // Apparition au défilement
