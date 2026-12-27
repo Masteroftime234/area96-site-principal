@@ -8,6 +8,7 @@
     <p class="eyebrow">Canal de communication sécurisé</p>
     <h1 class="h1">Communauté</h1>
     <p class="lead">Tout se passe sur notre Discord : trouvez des équipes, suivez l'actualité et échangez avec les autres joueurs.</p>
+    {{# live }}
   </div>
 </div>
 
@@ -19,6 +20,10 @@
       <div class="card reveal"><span class="card-top"><span class="mono muted">#événements</span></span><h3>Événements</h3><p>Scénarios et soirées organisés par le staff.</p></div>
       <div class="card reveal"><span class="card-top"><span class="mono muted">#support</span></span><h3>Support</h3><p>Signalez un bug ou posez une question au staff.</p></div>
     </div>
+    <section id="evenements" class="events" aria-labelledby="events-title">
+      <h2 id="events-title" class="h2">Prochains événements</h2>
+      {{# events }}
+    </section>
     <div class="cta reveal">
       <div>
         <p class="eyebrow">Transmission entrante</p>

@@ -45,6 +45,32 @@
     setInterval(tick, 1000);
   }
 
+  // Compteurs en direct : affichés seulement quand un vrai chiffre arrive
+  const live = document.querySelector('[data-live]');
+  if (live) {
+    fetch(live.dataset.live)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data) => {
+        live.querySelectorAll('[data-live-key]').forEach((li) => {
+          const n = data[li.dataset.liveKey];
+          if (!Number.isInteger(n)) return;
+          const label = li.querySelector('[data-one]');
+          li.querySelector('strong').textContent = n.toLocaleString('fr-FR');
+          label.textContent = n < 2 ? label.dataset.one : label.dataset.many;
+          li.hidden = false;
+          live.hidden = false;
+        });
+      })
+      .catch(() => {}); // service indisponible : les compteurs restent masqués
+  }
+
+  // Événements terminés depuis la dernière mise en ligne
+  const events = document.querySelector('[data-events]');
+  if (events) {
+    events.querySelectorAll('[data-end]').forEach((el) => new Date(el.dataset.end) < new Date() && el.remove());
+    if (!events.querySelector('[data-end]')) document.querySelector('[data-events-empty]').hidden = false;
+  }
+
   // Sommaire du règlement : section active
   const toc = document.querySelectorAll('.toc a');
   if (toc.length && 'IntersectionObserver' in window) {

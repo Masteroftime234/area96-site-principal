@@ -1,0 +1,37 @@
+[
+  {
+    "id": "commencer",
+    "question": "Comment commencer à jouer ?",
+    "answer": "Rejoins le Discord, lis le règlement, puis lance le jeu depuis le bouton « Rejoindre le jeu ». Tu commences comme Classe-D ou dans un rôle ouvert à tous.",
+    "link": { "href": "informations.html#join-title", "label": "Voir les étapes" }
+  },
+  {
+    "id": "experience-rp",
+    "question": "Faut-il déjà connaître le roleplay ou l'univers SCP ?",
+    "answer": "Non. Lis le règlement et le lexique ci-dessous : ils suffisent pour comprendre les bases. Le reste s'apprend en jouant.",
+    "link": { "href": "#lexique", "label": "Lire le lexique" }
+  },
+  {
+    "id": "rejoindre-departement",
+    "question": "Comment rejoindre un département ?",
+    "answer": "La plupart des départements recrutent sur candidature, dans le salon #recrutements du Discord. Les MTF et l'Administration sont accessibles sur sélection ou nomination. Le dossier de chaque département indique le mode d'accès et si le recrutement est ouvert ou fermé.",
+    "link": { "href": "informations.html#dep-title", "label": "Voir les départements" }
+  },
+  {
+    "id": "signaler-bug",
+    "question": "J'ai trouvé un bug, que faire ?",
+    "answer": "Signale-le dans le salon #support du Discord en expliquant ce que tu faisais, avec une capture si possible. Utiliser volontairement un bug est interdit.",
+    "link": { "href": "regles.html#general", "label": "Voir la règle" }
+  },
+  {
+    "id": "signaler-joueur",
+    "question": "Un joueur ne respecte pas les règles, que faire ?",
+    "answer": "Ne te fais pas justice toi-même. Garde une capture ou une vidéo, puis contacte le staff dans le salon #support du Discord."
+  },
+  {
+    "id": "acces-archives",
+    "question": "À quoi servent les Archives ?",
+    "answer": "C'est un portail séparé qui regroupe les archives RP du serveur. Tu t'y connectes avec ton compte Discord.",
+    "link": { "href": "archives.html", "label": "Aller à la page Archives" }
+  }
+]
