@@ -87,6 +87,8 @@ const icon = {
   play:
     '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5.2 2 2 14.6 18.8 22 22 9.4 5.2 2Zm8.6 12.9-4.6-1.2 1.2-4.6 4.6 1.2-1.2 4.6Z"/></svg>',
   arrow: '<svg class="ico ico-s" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  lock:
+    '<svg class="ico ico-lock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="1.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>',
 };
 
 /* ---------- blocs générés ---------- */
@@ -109,6 +111,23 @@ function btnDiscord(extra = '') {
   return `<a class="btn btn-discord ${extra}" href="${esc(config.links.discord)}" ${ext}>${icon.discord}<span>Rejoindre le Discord</span></a>`;
 }
 
+/* ---------- Portail Archives ---------- */
+const archives = config.archives ?? {};
+const archivesUrl = String(archives.url ?? '').trim();
+// URL absolue (autre domaine / sous-domaine) → nouvel onglet ; chemin → même onglet.
+const archivesExternal = /^(https?:)?\/\//i.test(archivesUrl);
+const archivesAttrs = archivesUrl
+  ? `href="${esc(archivesUrl)}"${archivesExternal ? ` ${ext}` : ''}`
+  : '';
+const newTabHint = archivesExternal ? '<span class="sr"> (nouvel onglet)</span>' : '';
+
+function btnArchives(extra = '', label = 'Accéder aux Archives') {
+  return archivesUrl
+    ? `<a class="btn btn-archives ${extra}" ${archivesAttrs}>${icon.lock}<span>${label}</span>${newTabHint}</a>`
+    : `<span class="btn btn-archives is-disabled ${extra}" aria-disabled="true" title="Le portail Archives sera ouvert prochainement">${icon.lock}<span>Portail bientôt disponible</span></span>`;
+}
+
+
 const STATUS_LABEL = { ok: 'NOMINAL', warn: 'VIGILANCE', alert: 'BRÈCHE' };
 const status = config.status;
 const statusBlock = `<div class="status status-${esc(status.level)}" role="status">
@@ -119,16 +138,12 @@ const statusBlock = `<div class="status status-${esc(status.level)}" role="statu
   <span class="status-code" aria-hidden="true">[${STATUS_LABEL[status.level] ?? '—'}]</span>
 </div>`;
 
-const clearance = (n) =>
-  `<span class="clr clr-${n}" title="Niveau d'accréditation ${n}">NIV.&nbsp;${n}</span>`;
-
 const departmentsBlock = departments
   .map(
     (d, i) => `<details class="dossier reveal" id="${esc(d.id)}"${i === 0 ? ' open' : ''}>
   <summary>
     <span class="dossier-code">${esc(d.code)}</span>
     <span class="dossier-name">${esc(d.name)}</span>
-    ${clearance(d.clearance)}
     <span class="dossier-toggle" aria-hidden="true"></span>
   </summary>
   <div class="dossier-body">
@@ -146,7 +161,7 @@ const departmentsBlock = departments
 const departmentsTeaser = departments
   .map(
     (d) => `<a class="card card-link reveal" href="informations.html#${esc(d.id)}">
-  <span class="card-top"><span class="mono muted">${esc(d.code)}</span>${clearance(d.clearance)}</span>
+  <span class="card-top"><span class="mono muted">${esc(d.code)}</span></span>
   <h3>${esc(d.name)}</h3><p>${esc(d.short)}</p>
   <span class="card-more">Ouvrir le dossier ${icon.arrow}</span>
 </a>`,
@@ -218,6 +233,8 @@ for (const file of pages) {
       btnRoblox: btnRoblox(),
       btnDiscord: btnDiscord(),
       btnDiscordSm: btnDiscord('btn-sm'),
+      btnArchives: btnArchives(),
+      archivesLink: archivesUrl ? `<a ${archivesAttrs}>Portail Archives${newTabHint}</a>` : '',
       status: statusBlock,
       departments: departmentsBlock,
       departmentsTeaser,
