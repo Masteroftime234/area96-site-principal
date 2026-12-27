@@ -1,0 +1,93 @@
+<!--meta {
+  "title": "",
+  "nav": "index",
+  "bodyClass": "home",
+  "description": "Area-96 est un jeu SCP Roleplay sur Roblox. Incarnez un agent de sécurité, un scientifique, un Classe-D ou un membre des MTF au cœur du Site-96 de la Fondation."
+}-->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-frame">
+    <div class="hero-content">
+      <h1 id="hero-title" class="sr">Area-96 — SCP Roleplay sur Roblox</h1>
+      {{# status }}
+      <p class="hero-lead">Sécuriser. Contenir. Protéger. Rejoins le personnel du Site-96 et vis le quotidien de la Fondation, du simple Classe-D au Directeur du site.</p>
+      <div class="actions">
+        {{# btnRoblox }}
+        {{# btnDiscord }}
+      </div>
+    </div>
+  </div>
+  <div class="hero-ticker" aria-hidden="true">
+    <span>SITE-96</span><span>ZONE DE CONFINEMENT</span><span>ACCÈS RESTREINT</span><span>FONDATION SCP</span><span id="clock">HEURE SITE --:--:--</span>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="doc reveal">
+      <div class="doc-bar">
+        <span>DOSSIER // SITE-96</span>
+        <span class="clr clr-1">NIV.&nbsp;1</span>
+        <span class="doc-bar-r">USAGE INTERNE</span>
+      </div>
+      <div class="doc-body split">
+        <div>
+          <p class="eyebrow">Briefing d'arrivée</p>
+          <h2 class="h2">Bienvenue sur le Site-96</h2>
+          <p>Area-96 est un serveur de <strong>jeu de rôle SCP</strong> sur Roblox. Le Site-96 est une installation de la Fondation chargée de contenir des anomalies dangereuses. Chaque joueur y tient un rôle : garder les couloirs, mener des tests, soigner les blessés, survivre… ou diriger le site.</p>
+          <p>Les journées peuvent être calmes. Elles le restent rarement.</p>
+          <a class="more" href="informations.html">Découvrir le site et ses départements {{# icon.arrow }}</a>
+        </div>
+        <dl class="specs">
+          <div><dt>Plateforme</dt><dd>Roblox</dd></div>
+          <div><dt>Genre</dt><dd>SCP Roleplay</dd></div>
+          <div><dt>Départements</dt><dd>6 jouables</dd></div>
+          <div><dt>Langue</dt><dd>Français</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" aria-labelledby="dep-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Affectations disponibles</p>
+      <h2 id="dep-title" class="h2">Choisis ton département</h2>
+      <p class="muted">Chaque rôle dispose de son niveau d'accréditation, de ses missions et de sa hiérarchie.</p>
+    </header>
+    <div class="grid grid-3">
+      {{# departmentsTeaser }}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="log-title">
+  <div class="wrap">
+    <header class="section-head section-head-row">
+      <div>
+        <p class="eyebrow">Journal des opérations</p>
+        <h2 id="log-title" class="h2">Dernières mises à jour</h2>
+      </div>
+      <a class="more" href="archives.html#journal">Toutes les archives {{# icon.arrow }}</a>
+    </header>
+    <div class="grid grid-2">
+      {{# updatesLatest }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <p class="eyebrow eyebrow-red">Avant ta première affectation</p>
+        <h2 class="h2">Lis le règlement, puis rejoins le personnel.</h2>
+        <p class="muted">Le Discord est le centre de commandement : annonces, recrutements, événements et support.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-ghost" href="regles.html">Lire le règlement</a>
+        {{# btnDiscord }}
+      </div>
+    </div>
+  </div>
+</section>

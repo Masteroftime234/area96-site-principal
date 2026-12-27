@@ -1,0 +1,12 @@
+{
+  "name": "area96-site",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site officiel d'Area-96, SCP Roleplay sur Roblox",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && npx --yes serve dist"
+  }
+}
