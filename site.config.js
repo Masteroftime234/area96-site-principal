@@ -27,7 +27,7 @@ export default {
     // affichera « Bientôt disponible » au lieu d'un lien cassé.
     roblox: 'https://www.roblox.com/fr/games/104175698279121/Area-96-SCP-Roleplay',
     // Invitation Discord permanente.
-    discord: 'https://discord.gg/ahd8JJVqsF',
+    discord: 'https://discord.gg/t2SSSUZNEb',
     // Groupe Roblox (facultatif, laissez vide pour masquer le lien).
     robloxGroup: '',
   },
