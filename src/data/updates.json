@@ -1,5 +1,50 @@
 [
   {
+    "id": "jeu-scp-939",
+    "version": "SCP-939",
+    "date": "2026-12-27",
+    "scope": "Jeu",
+    "title": "SCP-939 : écholocalisation améliorée",
+    "changes": [
+      {
+        "type": "Correction",
+        "text": "L'écholocalisation de SCP-939 ne provoque plus de baisse de FPS."
+      },
+      {
+        "type": "Ajout",
+        "text": "Les cris de SCP-939 révèlent pendant 3 secondes les joueurs accroupis ou immobiles, signalés par un cœur qui bat."
+      },
+      {
+        "type": "Correction",
+        "text": "Le contour des joueurs qui parlent, courent ou tirent est optimisé et ne bugue plus."
+      },
+      {
+        "type": "Modification",
+        "text": "SCP-939 voit désormais les joueurs qui courent derrière les vitres."
+      },
+      {
+        "type": "Modification",
+        "text": "Les joueurs immobiles ou accroupis sont invisibles aux yeux de SCP-939."
+      },
+      {
+        "type": "Ajout",
+        "text": "SCP-939 est jouable à la manette."
+      },
+      {
+        "type": "Ajout",
+        "text": "Si personne ne joue SCP-939, l'IA prend le relais."
+      },
+      {
+        "type": "À venir",
+        "text": "SCP-106 sera le prochain SCP jouable."
+      },
+      {
+        "type": "À venir",
+        "text": "Finalisation des zones Euclide et Keter."
+      }
+    ]
+  },
+  {
     "id": "site-v2",
     "version": "SITE v2.0",
     "date": "2026-12-21",

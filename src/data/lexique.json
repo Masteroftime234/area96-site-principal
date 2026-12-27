@@ -1,0 +1,20 @@
+[
+  { "group": "Roleplay", "terms": [
+    { "term": "Roleplay (RP)", "definition": "Jeu de rôle : tu parles et agis comme ton personnage, pas comme toi-même." },
+    { "term": "IC (In Character)", "definition": "Ce que ton personnage dit, fait ou sait dans le jeu." },
+    { "term": "OOC (Out Of Character)", "definition": "Ce qui se passe hors du rôle : une question au staff, un problème technique." },
+    { "term": "Métagaming", "definition": "Utiliser en jeu une information que ton personnage n'a aucun moyen de connaître, par exemple lue sur Discord." },
+    { "term": "Powergaming", "definition": "Imposer une action aux autres sans leur laisser la possibilité de réagir, ou jouer un personnage invincible." },
+    { "term": "RDM (Random Deathmatch)", "definition": "Tuer ou attaquer un joueur sans raison liée au rôle." }
+  ] },
+  { "group": "Univers SCP", "terms": [
+    { "term": "Fondation SCP", "definition": "Organisation secrète qui sécurise, contient et protège : elle isole les anomalies du reste du monde." },
+    { "term": "SCP", "definition": "Anomalie (objet, lieu ou créature) placée sous la garde de la Fondation et désignée par un numéro." },
+    { "term": "Confinement", "definition": "Ensemble des mesures qui empêchent une anomalie de s'échapper ou de nuire." },
+    { "term": "Brèche", "definition": "Rupture de confinement : une ou plusieurs anomalies se sont échappées." },
+    { "term": "Recontainment", "definition": "Opération qui consiste à remettre une anomalie échappée en confinement." },
+    { "term": "Classe-D", "definition": "Personnel recruté parmi les détenus, affecté aux tests et aux corvées." },
+    { "term": "MTF", "definition": "Mobile Task Force, ou Force d'Intervention Mobile : unité d'élite envoyée lors des brèches et des menaces majeures." },
+    { "term": "Sûr, Euclide, Keter", "definition": "Classes d'objet : elles indiquent la difficulté à confiner une anomalie, de la plus simple à la plus difficile." }
+  ] }
+]

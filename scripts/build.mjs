@@ -31,6 +31,10 @@ const config = (await import(pathToFileURL(join(ROOT, 'site.config.js')))).defau
 const departments = JSON.parse(await readFile(join(SRC, 'data/departments.json'), 'utf8'));
 const updates = JSON.parse(await readFile(join(SRC, 'data/updates.json'), 'utf8'))
   .sort((a, b) => b.date.localeCompare(a.date));
+const events = JSON.parse(await readFile(join(SRC, 'data/events.json'), 'utf8'))
+  .sort((a, b) => a.start.localeCompare(b.start));
+const faq = JSON.parse(await readFile(join(SRC, 'data/faq.json'), 'utf8'));
+const lexique = JSON.parse(await readFile(join(SRC, 'data/lexique.json'), 'utf8'));
 
 /* ---------- URL du site ---------- */
 function resolveSiteUrl() {
@@ -55,6 +59,18 @@ const get = (obj, path) => path.split('.').reduce((o, k) => (o == null ? o : o[k
 const hash = (buf) => createHash('sha1').update(buf).digest('hex').slice(0, 8);
 const frDate = (iso) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Les dates d'événements sont écrites en heure de Paris (« 2027-01-16T21:00 »).
+function parisDate(local) {
+  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(local)) {
+    throw new Error(`Date d'événement invalide : « ${local} » (attendu : AAAA-MM-JJTHH:MM)`);
+  }
+  const utc = new Date(`${local}:00Z`);
+  const paris = new Date(`${utc.toLocaleString('sv-SE', { timeZone: 'Europe/Paris' }).replace(' ', 'T')}Z`);
+  return new Date(utc.getTime() - (paris.getTime() - utc.getTime()));
+}
+const frDateTime = (date) =>
+  date.toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Paris' });
 
 const partials = {};
 for (const f of await readdir(join(SRC, 'partials'))) {
@@ -98,6 +114,7 @@ const NAV = [
   ['regles.html', 'Règlement', 'regles'],
   ['archives.html', 'Archives', 'archives'],
   ['communaute.html', 'Communauté', 'communaute'],
+  ['aide.html', 'Aide', 'aide'],
 ];
 
 const ext = 'target="_blank" rel="noopener noreferrer"';
@@ -138,12 +155,31 @@ const statusBlock = `<div class="status status-${esc(status.level)}" role="statu
   <span class="status-code" aria-hidden="true">[${STATUS_LABEL[status.level] ?? '—'}]</span>
 </div>`;
 
+/* ---------- Compteurs en direct ----------
+   Masqués par défaut ; site.js les affiche quand il a reçu un vrai chiffre. */
+const liveBlock = config.live.endpoint
+  ? `<ul class="live" data-live="${esc(config.live.endpoint)}" hidden>
+  <li data-live-key="players" hidden><span class="live-led" aria-hidden="true"></span><strong></strong> <span data-one="joueur en jeu" data-many="joueurs en jeu"></span></li>
+  <li data-live-key="discordOnline" hidden><span class="live-led live-led-discord" aria-hidden="true"></span><strong></strong> <span data-one="membre connecté sur Discord" data-many="membres connectés sur Discord"></span></li>
+</ul>`
+  : '';
+
+/* ---------- Recrutements ----------
+   "recruitment" dans departments.json : "open", "closed", ou null (rien d'affiché). */
+const RECRUITMENT = { open: 'Recrutement ouvert', closed: 'Recrutement fermé' };
+function recruitmentBadge(d) {
+  if (d.recruitment == null) return '';
+  if (!RECRUITMENT[d.recruitment]) throw new Error(`Recrutement invalide pour ${d.id} : « ${d.recruitment} »`);
+  return `<span class="recruit recruit-${d.recruitment}">${RECRUITMENT[d.recruitment]}</span>`;
+}
+
 const departmentsBlock = departments
   .map(
     (d, i) => `<details class="dossier reveal" id="${esc(d.id)}"${i === 0 ? ' open' : ''}>
   <summary>
     <span class="dossier-code">${esc(d.code)}</span>
     <span class="dossier-name">${esc(d.name)}</span>
+    ${recruitmentBadge(d)}
     <span class="dossier-toggle" aria-hidden="true"></span>
   </summary>
   <div class="dossier-body">
@@ -161,14 +197,14 @@ const departmentsBlock = departments
 const departmentsTeaser = departments
   .map(
     (d) => `<a class="card card-link reveal" href="informations.html#${esc(d.id)}">
-  <span class="card-top"><span class="mono muted">${esc(d.code)}</span></span>
+  <span class="card-top"><span class="mono muted">${esc(d.code)}</span>${recruitmentBadge(d)}</span>
   <h3>${esc(d.name)}</h3><p>${esc(d.short)}</p>
   <span class="card-more">Ouvrir le dossier ${icon.arrow}</span>
 </a>`,
   )
   .join('\n');
 
-const TAG_CLASS = { Ajout: 'add', Modification: 'mod', Correction: 'fix', Événement: 'evt' };
+const TAG_CLASS = { Ajout: 'add', Modification: 'mod', Correction: 'fix', Événement: 'evt', 'À venir': 'next' };
 const renderUpdate = (u, compact = false) => `<article class="log reveal" id="${esc(u.id)}">
   <header class="log-head">
     <span class="log-ver">${esc(u.version)}</span>
@@ -180,6 +216,43 @@ const renderUpdate = (u, compact = false) => `<article class="log reveal" id="${
     .map((c) => `<li><span class="tag tag-${TAG_CLASS[c.type] ?? 'mod'}">${esc(c.type)}</span>${esc(c.text)}</li>`)
     .join('')}</ul>${compact ? `<a class="more" href="archives.html#${esc(u.id)}">Lire le journal complet ${icon.arrow}</a>` : ''}
 </article>`;
+
+/* ---------- événements ----------
+   site.js retire les événements terminés entre deux mises en ligne. */
+const eventsBlock = `<div class="grid grid-2" data-events>
+${events
+  .map((e) => {
+    const start = parisDate(e.start);
+    const end = e.end ? parisDate(e.end) : new Date(start.getTime() + 2 * 3600 * 1000);
+    if (end <= start) throw new Error(`Événement « ${e.title} » : la fin précède le début`);
+    return `<article class="card" data-end="${end.toISOString()}">
+  <span class="card-top"><time class="mono event-date" datetime="${start.toISOString()}">${frDateTime(start)}</time></span>
+  <h3>${esc(e.title)}</h3><p>${esc(e.description)}</p>
+</article>`;
+  })
+  .join('\n')}
+</div>
+<p class="muted" data-events-empty${events.length ? ' hidden' : ''}>Aucun événement programmé pour le moment. Les prochains seront annoncés ici et sur le Discord.</p>`;
+
+/* ---------- aide ---------- */
+const faqBlock = faq
+  .map(
+    (f) => `<details class="dossier reveal" id="${esc(f.id)}">
+  <summary><h3 class="faq-q">${esc(f.question)}</h3><span class="dossier-toggle" aria-hidden="true"></span></summary>
+  <div class="dossier-body"><p class="dossier-lead">${esc(f.answer)}</p>${
+    f.link ? `<a class="more" href="${esc(f.link.href)}">${esc(f.link.label)} ${icon.arrow}</a>` : ''
+  }</div>
+</details>`,
+  )
+  .join('\n');
+
+const lexiqueBlock = lexique
+  .map(
+    (g) => `<div class="reveal"><h3 class="label">${esc(g.group)}</h3><dl>${g.terms
+      .map((t) => `<div><dt>${esc(t.term)}</dt><dd>${esc(t.definition)}</dd></div>`)
+      .join('')}</dl></div>`,
+  )
+  .join('\n');
 
 /* ---------- construction ---------- */
 await rm(DIST, { recursive: true, force: true });
@@ -193,6 +266,8 @@ const assetV = {
 
 const pages = (await readdir(join(SRC, 'pages'))).filter((f) => f.endsWith('.html'));
 const sitemap = [];
+// Image d'aperçu propre à une page : assets/img/og/<page>.jpg (voir scripts/og.mjs).
+const ogImages = new Set(await readdir(join(SRC, 'public/assets/img/og')));
 
 for (const file of pages) {
   const raw = await readFile(join(SRC, 'pages', file), 'utf8');
@@ -201,6 +276,9 @@ for (const file of pages) {
   const meta = JSON.parse(m[1]);
   const body = raw.slice(m[0].length);
   const path = file === 'index.html' ? '' : file;
+  const ogName = file.replace(/\.html$/, '.jpg');
+  const ogImage = abs(ogImages.has(ogName) ? `assets/img/og/${ogName}` : 'assets/img/og-image.jpg');
+  const fullTitle = meta.title ? `${meta.title} — ${config.fullName}` : config.fullName;
 
   const ctx = {
     site: config,
@@ -211,7 +289,7 @@ for (const file of pages) {
       bodyClass: '',
       ...meta,
       file,
-      fullTitle: meta.title ? `${meta.title} — ${config.fullName}` : config.fullName,
+      fullTitle,
       robots: meta.noindex ? 'noindex' : 'index,follow',
     },
     blocks: {
@@ -224,10 +302,10 @@ for (const file of pages) {
       absoluteMeta: siteUrl
         ? [
             `<meta property="og:url" content="${esc(abs(path) || `${siteUrl}/`)}">`,
-            `<meta property="og:image" content="${esc(abs('assets/img/og-image.jpg'))}">`,
+            `<meta property="og:image" content="${esc(ogImage)}">`,
             '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
-            `<meta property="og:image:alt" content="${esc(config.fullName)}">`,
-            `<meta name="twitter:image" content="${esc(abs('assets/img/og-image.jpg'))}">`,
+            `<meta property="og:image:alt" content="${esc(fullTitle)}">`,
+            `<meta name="twitter:image" content="${esc(ogImage)}">`,
           ].join('\n')
         : '',
       btnRoblox: btnRoblox(),
@@ -236,6 +314,10 @@ for (const file of pages) {
       btnArchives: btnArchives(),
       archivesLink: archivesUrl ? `<a ${archivesAttrs}>Portail Archives${newTabHint}</a>` : '',
       status: statusBlock,
+      live: liveBlock,
+      events: eventsBlock,
+      faq: faqBlock,
+      lexique: lexiqueBlock,
       departments: departmentsBlock,
       departmentsTeaser,
       updates: updates.map((u) => renderUpdate(u)).join('\n'),

@@ -32,6 +32,18 @@ export default {
     robloxGroup: '',
   },
 
+  // Compteurs en direct (joueurs en jeu, membres Discord connectés).
+  live: {
+    // Adresse de la fonction api/live.js. Sur un hébergement statique (IONOS),
+    // mettez l'adresse complète du projet Vercel, par exemple
+    // 'https://area96-site-principal.vercel.app/api/live'.
+    // Vide ('') : compteurs retirés du site.
+    endpoint: '/api/live',
+    // Identifiant « universe » du jeu, différent du numéro visible dans le lien.
+    // Pour le retrouver : https://apis.roblox.com/universes/v1/places/<numéro du lien>/universe
+    robloxUniverseId: '7353683902',
+  },
+
   // Portail Archives : site séparé (connexion Discord) qui contient les
   // archives RP du serveur.
   archives: {

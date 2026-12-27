@@ -1,0 +1,48 @@
+<!--meta {
+  "title": "Aide et lexique",
+  "nav": "aide",
+  "description": "Débuter sur Area-96 : réponses aux questions fréquentes des nouveaux joueurs et lexique du roleplay SCP."
+}-->
+<div class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Manuel du nouveau personnel</p>
+    <h1 class="h1">Aide</h1>
+    <p class="lead">Les réponses aux questions des nouveaux joueurs, et les mots à connaître avant ta première affectation.</p>
+    <div class="pills"><a href="#faq">Questions fréquentes</a><a href="#lexique">Lexique</a></div>
+  </div>
+</div>
+
+<section id="faq" class="section section-tight" aria-labelledby="faq-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="faq-title" class="h2">Questions fréquentes</h2>
+    </header>
+    <div class="dossiers">
+      {{# faq }}
+    </div>
+  </div>
+</section>
+
+<section id="lexique" class="section section-alt" aria-labelledby="lexique-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="lexique-title" class="h2">Lexique</h2>
+    </header>
+    <div class="lexique">
+      {{# lexique }}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <p class="eyebrow">Support</p>
+        <h2 class="h2">Tu n'as pas trouvé ta réponse ?</h2>
+        <p class="muted">Pose ta question au staff dans le salon #support du Discord.</p>
+      </div>
+      <div class="actions">{{# btnDiscord }}</div>
+    </div>
+  </div>
+</section>
